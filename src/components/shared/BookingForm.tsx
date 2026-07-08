@@ -1,0 +1,185 @@
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { motion, AnimatePresence } from 'framer-motion'
+import { FiArrowLeft, FiCheckCircle } from 'react-icons/fi'
+import { FaWhatsapp } from 'react-icons/fa'
+import { getWhatsAppLink } from '../../utils/whatsapp'
+
+interface BookingFormValues {
+  name: string
+  phone: string
+  email: string
+  checkIn: string
+  checkOut: string
+  adults: string
+  children: string
+  message: string
+}
+
+interface BookingFormProps {
+  roomName?: string
+  onBack?: () => void
+}
+
+export default function BookingForm({ roomName, onBack }: BookingFormProps) {
+  const [submitted, setSubmitted] = useState(false)
+  const [submittedValues, setSubmittedValues] = useState<BookingFormValues | null>(null)
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<BookingFormValues>({
+    defaultValues: { adults: '2', children: '0' },
+  })
+
+  const onSubmit = async (data: BookingFormValues) => {
+    // In production this posts to an API endpoint or EmailJS.
+    // Simulated here so the flow can be demoed end-to-end.
+    await new Promise((resolve) => setTimeout(resolve, 900))
+    setSubmittedValues(data)
+    setSubmitted(true)
+  }
+
+  if (submitted && submittedValues) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="flex flex-col items-center py-6 text-center"
+      >
+        <motion.div
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 18, delay: 0.1 }}
+        >
+          <FiCheckCircle size={56} style={{ color: 'var(--color-gold)' }} />
+        </motion.div>
+        <h4 className="font-display text-2xl mt-4" style={{ color: 'var(--color-forest)' }}>
+          Enquiry sent
+        </h4>
+        <p className="mt-2 max-w-sm text-sm" style={{ color: 'var(--color-ink-soft)' }}>
+          We've received your booking request for {roomName ?? 'Kodai Cottage'}. Confirm instantly by
+          sending it to us on WhatsApp, or we'll reach out by email/phone shortly.
+        </p>
+        <a
+          href={getWhatsAppLink({
+            room: roomName,
+            checkIn: submittedValues.checkIn,
+            checkOut: submittedValues.checkOut,
+            adults: submittedValues.adults,
+            children: submittedValues.children,
+            name: submittedValues.name,
+            phone: submittedValues.phone,
+          })}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-6 flex items-center gap-2 rounded-full px-6 py-3 font-heading text-sm font-semibold text-white transition-transform hover:scale-105"
+          style={{ background: '#25D366' }}
+        >
+          <FaWhatsapp size={18} /> Contact Owner on WhatsApp
+        </a>
+      </motion.div>
+    )
+  }
+
+  return (
+    <div>
+      <div className="flex items-center gap-2">
+        {onBack && (
+          <button
+            onClick={onBack}
+            aria-label="Back to room details"
+            className="grid h-8 w-8 place-items-center rounded-full bg-white/70 hover:bg-white transition-colors"
+          >
+            <FiArrowLeft size={16} />
+          </button>
+        )}
+        <h4 className="font-display text-2xl" style={{ color: 'var(--color-forest)' }}>
+          {roomName ? `Book ${roomName}` : 'Booking Enquiry'}
+        </h4>
+      </div>
+
+      <form onSubmit={handleSubmit(onSubmit)} className="mt-5 grid gap-4 sm:grid-cols-2">
+        <Field label="Full Name" error={errors.name?.message}>
+          <input
+            {...register('name', { required: 'Name is required' })}
+            className="form-input"
+            placeholder="Your name"
+          />
+        </Field>
+        <Field label="Phone Number" error={errors.phone?.message}>
+          <input
+            {...register('phone', { required: 'Phone number is required' })}
+            className="form-input"
+            placeholder="+91 98765 43210"
+          />
+        </Field>
+        <Field label="Email" error={errors.email?.message} full>
+          <input
+            type="email"
+            {...register('email', { required: 'Email is required' })}
+            className="form-input"
+            placeholder="you@example.com"
+          />
+        </Field>
+        <Field label="Check In" error={errors.checkIn?.message}>
+          <input type="date" {...register('checkIn', { required: 'Required' })} className="form-input" />
+        </Field>
+        <Field label="Check Out" error={errors.checkOut?.message}>
+          <input type="date" {...register('checkOut', { required: 'Required' })} className="form-input" />
+        </Field>
+        <Field label="Adults">
+          <input type="number" min={1} {...register('adults')} className="form-input" />
+        </Field>
+        <Field label="Children">
+          <input type="number" min={0} {...register('children')} className="form-input" />
+        </Field>
+        <Field label="Special Request" full>
+          <textarea {...register('message')} rows={3} className="form-input resize-none" placeholder="Anything we should know?" />
+        </Field>
+
+        <motion.button
+          whileTap={{ scale: 0.97 }}
+          type="submit"
+          disabled={isSubmitting}
+          className="btn-luxury sm:col-span-2 mt-1 rounded-full px-6 py-3 font-heading text-sm font-semibold tracking-wide disabled:opacity-70"
+        >
+          <span>{isSubmitting ? 'Sending…' : 'Submit Enquiry'}</span>
+        </motion.button>
+      </form>
+    </div>
+  )
+}
+
+function Field({
+  label,
+  children,
+  error,
+  full,
+}: {
+  label: string
+  children: React.ReactNode
+  error?: string
+  full?: boolean
+}) {
+  return (
+    <div className={full ? 'sm:col-span-2' : ''}>
+      <label className="mb-1.5 block text-xs font-heading font-medium tracking-wide" style={{ color: 'var(--color-bark)' }}>
+        {label}
+      </label>
+      {children}
+      <AnimatePresence>
+        {error && (
+          <motion.p
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="mt-1 text-xs text-red-600"
+          >
+            {error}
+          </motion.p>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
