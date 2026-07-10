@@ -41,7 +41,7 @@ export default function About() {
               align="left"
               eyebrow="Our Story"
               title="Built by hand, kept quiet on purpose"
-              description="Kodai Cottage began as a single stone cabin built by our grandfather on a ridge above Vattakanal. Three generations later it has grown into five rooms and a shared garden — but the intention hasn't changed: a small, honestly-run stay where the mountain does the talking."
+              description="Raamu Holidays began as a single stone cabin built by our grandfather on a ridge above Vattakanal. Three generations later it has grown into five rooms and a shared garden — but the intention hasn't changed: a small, honestly-run stay where the mountain does the talking."
             />
             <motion.p
               initial={{ opacity: 0, y: 16 }}

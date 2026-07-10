@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-5 pb-10 md:px-10">
         <div className="grid gap-12 md:grid-cols-4">
           <div>
-            <h3 className="font-display text-2xl">Kodai Cottage</h3>
+            <h3 className="font-display text-2xl">Raamu Holidays</h3>
             <p className="mt-3 text-sm leading-relaxed" style={{ color: 'rgba(246,243,234,0.65)' }}>
               A quiet hillside stay above Kodaikanal — pine forests, wood fires, and mist rolling in
               every evening.
@@ -71,7 +71,7 @@ export default function Footer() {
           className="mt-14 flex flex-col items-center justify-between gap-3 border-t pt-6 text-xs md:flex-row"
           style={{ borderColor: 'rgba(246,243,234,0.1)', color: 'rgba(246,243,234,0.5)' }}
         >
-          <p>© {new Date().getFullYear()} Kodai Cottage. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Raamu Holidays. All rights reserved.</p>
           <p>Designed for quiet mountain mornings.</p>
         </div>
       </div>

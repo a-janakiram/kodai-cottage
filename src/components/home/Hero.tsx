@@ -24,7 +24,7 @@ export default function Hero() {
     return () => window.removeEventListener('mousemove', handleMove)
   }, [])
 
-  const title = 'Kodai Cottage'
+  const title = 'Raamu Holidays'
 
   return (
     <section ref={ref} className="relative h-screen w-full overflow-hidden">

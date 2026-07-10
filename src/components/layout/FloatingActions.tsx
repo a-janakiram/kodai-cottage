@@ -42,7 +42,7 @@ export default function FloatingActions() {
           href={`tel:+${OWNER_WHATSAPP_NUMBER}`}
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.95 }}
-          aria-label="Call Kodai Cottage"
+          aria-label="Call Raamu Holidays"
           className="grid h-12 w-12 place-items-center rounded-full shadow-lg"
           style={{ background: 'var(--color-bark)', color: '#fff' }}
         >

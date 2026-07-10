@@ -1,6 +1,6 @@
 export const OWNER_WHATSAPP_NUMBER = '918903713278' // TODO: replace with real number (country code, no +)
-export const OWNER_PHONE_DISPLAY = '+918903713278'
-export const OWNER_EMAIL = 'stay@kodaicottage.com'
+export const OWNER_PHONE_DISPLAY = '+91 8903713278'
+export const OWNER_EMAIL = 'info@raamuholidays.com'
 
 export interface BookingDetails {
   room?: string
@@ -10,9 +10,28 @@ export interface BookingDetails {
   children?: string | number
   name?: string
   phone?: string
+  nights?: number
+  pricePerNight?: number
+  totalAmount?: number
+}
+
+function formatINR(amount: number): string {
+  return `₹${amount.toLocaleString('en-IN')}`
+}
+
+export function calculateNights(checkIn?: string, checkOut?: string): number {
+  if (!checkIn || !checkOut) return 0
+  const start = new Date(checkIn)
+  const end = new Date(checkOut)
+  const diff = Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24))
+  return diff > 0 ? diff : 0
 }
 
 export function buildWhatsAppBookingMessage(details: BookingDetails): string {
+  const nights = details.nights ?? calculateNights(details.checkIn, details.checkOut)
+  const hasAmount = !!details.pricePerNight && nights > 0
+  const totalAmount = details.totalAmount ?? (hasAmount ? (details.pricePerNight as number) * nights : undefined)
+
   const lines = [
     'Hello,',
     'I would like to book a room.',
@@ -20,21 +39,29 @@ export function buildWhatsAppBookingMessage(details: BookingDetails): string {
     `Room: ${details.room ?? ''}`,
     `Check-In: ${details.checkIn ?? ''}`,
     `Check-Out: ${details.checkOut ?? ''}`,
+    ...(nights > 0 ? [`Nights: ${nights}`] : []),
     `Adults: ${details.adults ?? ''}`,
     `Children: ${details.children ?? ''}`,
     `Name: ${details.name ?? ''}`,
     `Phone: ${details.phone ?? ''}`,
-    '',
-    'Please let me know the availability.',
-    '',
-    'Thank you.',
   ]
+
+  if (hasAmount && totalAmount !== undefined) {
+    lines.push(
+      '',
+      `Rate: ${formatINR(details.pricePerNight as number)} x ${nights} night${nights > 1 ? 's' : ''}`,
+      `Total Amount: ${formatINR(totalAmount)}`,
+    )
+  }
+
+  lines.push('', 'Please confirm availability and share the QR code / payment details to complete the booking.', '', 'Thank you.')
+
   return lines.join('\n')
 }
 
 export function getWhatsAppLink(details?: BookingDetails): string {
   const message = details
     ? buildWhatsAppBookingMessage(details)
-    : 'Hello, I would like to know more about Kodai Cottage availability.'
+    : 'Hello, I would like to know more about Raamu Holidays availability.'
   return `https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 }

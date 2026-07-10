@@ -62,8 +62,8 @@ export default function Contact() {
                   className="h-14 w-14 rounded-full object-cover"
                 />
                 <div>
-                  <p className="font-display text-lg" style={{ color: 'var(--color-ink)' }}>Selvam Raj</p>
-                  <p className="text-xs" style={{ color: 'var(--color-ink-soft)' }}>Owner, Kodai Cottage</p>
+                  <p className="font-display text-lg" style={{ color: 'var(--color-ink)' }}>Purusoth</p>
+                  <p className="text-xs" style={{ color: 'var(--color-ink-soft)' }}>Owner, Raamu Holidays</p>
                 </div>
               </div>
 
@@ -120,7 +120,7 @@ export default function Contact() {
 
             <div className="overflow-hidden rounded-3xl" style={{ boxShadow: 'var(--shadow-card)' }}>
               <iframe
-                title="Kodai Cottage location map"
+                title="Raamu Holidays location map"
                 src="https://www.google.com/maps?q=Kodaikanal,Tamil+Nadu&output=embed"
                 width="100%"
                 height="280"

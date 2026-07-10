@@ -149,7 +149,7 @@ export default function RoomModal({ room, onClose }: RoomModalProps) {
                       <span>Book Now</span>
                     </button>
                     <a
-                      href={getWhatsAppLink({ room: room.name })}
+                     href={getWhatsAppLink({ room: room.name, pricePerNight: room.price })}
                       target="_blank"
                       rel="noreferrer"
                       className="flex flex-1 items-center justify-center gap-2 rounded-full border px-6 py-3 font-heading text-sm font-semibold tracking-wide transition-colors hover:bg-[#25D366] hover:text-white"
@@ -160,7 +160,7 @@ export default function RoomModal({ room, onClose }: RoomModalProps) {
                   </div>
                 </>
               ) : (
-                <BookingForm roomName={room.name} onBack={() => setShowBooking(false)} />
+                <BookingForm roomName={room.name} roomPrice={room.price} onBack={() => setShowBooking(false)} />
               )}
             </div>
           </motion.div>

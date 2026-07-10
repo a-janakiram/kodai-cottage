@@ -42,7 +42,7 @@ export default function Navbar() {
             className="font-display text-xl md:text-2xl tracking-wide"
             style={{ color: dark ? 'var(--color-forest)' : '#fff' }}
           >
-            Kodai Cottage
+            Raamu Holidays
           </span>
         </Link>
 
