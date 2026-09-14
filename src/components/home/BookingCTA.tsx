@@ -45,6 +45,22 @@ export default function BookingCTA() {
             Talk to the Owner
           </Link>
         </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+          className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row"
+        >
+          <div className="flex flex-col items-center text-center text-white">
+            <img
+              src="src\assets\contact_qr.jpeg"
+              alt="Scan to save contact"
+              className="mt-2 h-60 w-auto rounded-sm border border-white/20"
+            />
+            <span className="mt-2 text-xs opacity-90">Scan to save contact</span>
+          </div>
+        </motion.div>
       </div>
     </section>
   )

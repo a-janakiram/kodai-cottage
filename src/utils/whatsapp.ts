@@ -1,5 +1,6 @@
-export const OWNER_WHATSAPP_NUMBER = '918903713278' // TODO: replace with real number (country code, no +)
-export const OWNER_PHONE_DISPLAY = '+91 8903713278'
+export const OWNER_WHATSAPP_NUMBER = '916383330469' // TODO: replace with real number (country code, no +)
+export const OWNER_PHONE_DISPLAY = '+91 63833 30469'
+export const OWNER_PHONE_DISPLAY_2 = '+91 86676 17267'
 export const OWNER_EMAIL = 'info@raamuholidays.com'
 
 export interface BookingDetails {

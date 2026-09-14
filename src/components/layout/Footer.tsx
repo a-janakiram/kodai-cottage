@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { FiInstagram, FiFacebook, FiMail, FiPhone, FiMapPin } from 'react-icons/fi'
-import { OWNER_EMAIL, OWNER_PHONE_DISPLAY } from '../../utils/whatsapp'
+import { OWNER_EMAIL, OWNER_PHONE_DISPLAY, OWNER_PHONE_DISPLAY_2 } from '../../utils/whatsapp'
 
 export default function Footer() {
   return (
@@ -36,8 +36,9 @@ export default function Footer() {
               Contact
             </p>
             <ul className="mt-4 space-y-3 text-sm" style={{ color: 'rgba(246,243,234,0.75)' }}>
-              <li className="flex items-start gap-2"><FiMapPin className="mt-0.5 shrink-0" /> Vattakanal Road, Kodaikanal, Tamil Nadu 624101</li>
+              <li className="flex items-start gap-2"><FiMapPin className="mt-0.5 shrink-0" /> 23/2C-1, G.Karmelpuram Main Road, Kodaikanal, Tamil Nadu - 624101</li>
               <li className="flex items-center gap-2"><FiPhone className="shrink-0" /> {OWNER_PHONE_DISPLAY}</li>
+              <li className="flex items-center gap-2"><FiPhone className="shrink-0" /> {OWNER_PHONE_DISPLAY_2}</li>
               <li className="flex items-center gap-2"><FiMail className="shrink-0" /> {OWNER_EMAIL}</li>
             </ul>
           </div>
