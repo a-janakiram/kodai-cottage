@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import contactQr from '../../assets/contact_qr.jpeg'
 
 export default function BookingCTA() {
   return (
@@ -54,7 +55,7 @@ export default function BookingCTA() {
         >
           <div className="flex flex-col items-center text-center text-white">
             <img
-              src="src\assets\contact_qr.jpeg"
+              src={contactQr}
               alt="Scan to save contact"
               className="mt-2 h-60 w-auto rounded-sm border border-white/20"
             />
