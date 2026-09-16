@@ -25,7 +25,8 @@ export default function Navbar() {
 
   useEffect(() => setOpen(false), [pathname])
 
-  const dark = scrolled || open
+  const isHome = pathname === '/'
+  const dark = !isHome || scrolled || open
 
   return (
     <header

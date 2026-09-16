@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiMapPin, FiPhone, FiMail, FiChevronDown } from "react-icons/fi";
-import { FaWhatsapp, FaInstagram, FaFacebook } from "react-icons/fa";
+import { FiPhone, FiMail, FiChevronDown } from "react-icons/fi";
+import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 import SectionHeading from "../components/shared/SectionHeading";
 import BookingForm from "../components/shared/BookingForm";
 import {
@@ -10,7 +10,6 @@ import {
   OWNER_PHONE_DISPLAY,
   OWNER_PHONE_DISPLAY_2,
   OWNER_WHATSAPP_NUMBER,
-  ADDRESS,
 } from "../utils/whatsapp";
 
 const FAQS = [

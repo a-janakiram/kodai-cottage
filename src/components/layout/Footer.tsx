@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import {
   FiInstagram,
-  FiFacebook,
   FiMail,
   FiPhone,
   FiMapPin,

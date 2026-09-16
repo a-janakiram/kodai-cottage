@@ -76,7 +76,7 @@ export const galleryImages: GalleryImage[] = [
   { id: 'g1', category: 'Rooms', src: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=900&auto=format&fit=crop', alt: 'Mist View Suite interior' },
   { id: 'g2', category: 'Nature', src: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=900&auto=format&fit=crop', alt: 'Pine forest in fog' },
   { id: 'g3', category: 'Food', src: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=900&auto=format&fit=crop', alt: 'Traditional South Indian breakfast' },
-  { id: 'g4', category: 'Campfire', src: 'https://images.unsplash.com/photo-1475738972911-6ae7ab539873?q=80&w=900&auto=format&fit=crop', alt: 'Evening campfire' },
+  { id: 'g4', category: 'Campfire', src: 'https://images.unsplash.com/photo-1533575770077-052fa2c609fc?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', alt: 'Evening campfire' },
   { id: 'g5', category: 'View', src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=900&auto=format&fit=crop', alt: 'Sunrise over the Palani hills' },
   { id: 'g6', category: 'Family', src: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=900&auto=format&fit=crop', alt: 'Family on the garden lawn' },
   { id: 'g7', category: 'Travel', src: 'https://images.unsplash.com/photo-1591019479261-4d8f8c33e30d?q=80&w=900&auto=format&fit=crop', alt: "Coaker's Walk trail" },
