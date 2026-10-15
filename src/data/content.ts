@@ -13,7 +13,6 @@ export const facilities: Facility[] = [
   { id: 'family', title: 'Family Friendly', icon: 'family' },
   { id: 'food', title: 'Home-style Food', icon: 'food' },
   { id: 'guide', title: 'Local Guide', icon: 'guide' },
-  { id: 'garden', title: 'Private Garden', icon: 'garden' },
   { id: 'support', title: '24/7 Support', icon: 'support' },
 ]
 
@@ -68,23 +67,23 @@ export const testimonials: Testimonial[] = [
 export interface GalleryImage {
   id: string
   category: 'Rooms' | 'Nature' | 'Food' | 'Campfire' | 'View' | 'Family' | 'Travel'
-  src: string
+  src?: string // omit until a real photo is available
   alt: string
 }
 
 export const galleryImages: GalleryImage[] = [
-  { id: 'g1', category: 'Rooms', src: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=900&auto=format&fit=crop', alt: 'Mist View Suite interior' },
-  { id: 'g2', category: 'Nature', src: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=900&auto=format&fit=crop', alt: 'Pine forest in fog' },
-  { id: 'g3', category: 'Food', src: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=900&auto=format&fit=crop', alt: 'Traditional South Indian breakfast' },
-  { id: 'g4', category: 'Campfire', src: 'https://images.unsplash.com/photo-1533575770077-052fa2c609fc?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', alt: 'Evening campfire' },
-  { id: 'g5', category: 'View', src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=900&auto=format&fit=crop', alt: 'Sunrise over the Palani hills' },
-  { id: 'g6', category: 'Family', src: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=900&auto=format&fit=crop', alt: 'Family on the garden lawn' },
-  { id: 'g7', category: 'Travel', src: 'https://images.unsplash.com/photo-1591019479261-4d8f8c33e30d?q=80&w=900&auto=format&fit=crop', alt: "Coaker's Walk trail" },
-  { id: 'g8', category: 'Rooms', src: 'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?q=80&w=900&auto=format&fit=crop', alt: 'Pinewood Cottage living room' },
-  { id: 'g9', category: 'Nature', src: 'https://images.unsplash.com/photo-1425913397330-cf8af2ff40a1?q=80&w=900&auto=format&fit=crop', alt: 'Kodaikanal lake' },
-  { id: 'g10', category: 'Food', src: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=900&auto=format&fit=crop', alt: 'BBQ grill spread' },
-  { id: 'g11', category: 'View', src: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?q=80&w=900&auto=format&fit=crop', alt: 'Valley view from the property' },
-  { id: 'g12', category: 'Campfire', src: 'https://images.unsplash.com/photo-1517824806704-9040b037703b?q=80&w=900&auto=format&fit=crop', alt: 'Guests around the fire pit' },
+  { id: 'g1', category: 'Rooms', alt: 'Room interior' },
+  { id: 'g2', category: 'Nature', alt: 'Pine forest in fog' },
+  { id: 'g3', category: 'Food', alt: 'Traditional South Indian breakfast' },
+  { id: 'g4', category: 'Campfire', alt: 'Evening campfire' },
+  { id: 'g5', category: 'View', alt: 'Sunrise over the Palani hills' },
+  { id: 'g6', category: 'Family', alt: 'Family on the garden lawn' },
+  { id: 'g7', category: 'Travel', alt: "Coaker's Walk trail" },
+  { id: 'g8', category: 'Rooms', alt: 'Room with private balcony' },
+  { id: 'g9', category: 'Nature', alt: 'Kodaikanal lake' },
+  { id: 'g10', category: 'Food', alt: 'BBQ grill spread' },
+  { id: 'g11', category: 'View', alt: 'Valley view from the property' },
+  { id: 'g12', category: 'Campfire', alt: 'Guests around the fire pit' },
 ]
 
 export interface Attraction {
@@ -113,9 +112,8 @@ export interface FoodItem {
 
 export const foodItems: FoodItem[] = [
   { id: 'f1', title: 'Traditional Breakfast', description: 'Idli, dosa, and filter coffee made fresh each morning by our house cooks.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?q=80&w=900&auto=format&fit=crop' },
-  { id: 'f2', title: 'Home-style Lunch', description: 'A regional thali built around whatever is fresh from the local market that day.', image: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?q=80&w=900&auto=format&fit=crop' },
+  { id: 'f2', title: 'Home-style Lunch', description: 'A regional thali built around whatever is fresh from the local market that day.', image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?q=80&w=736&auto=format&fit=crop' },
   { id: 'f3', title: 'Campfire BBQ', description: 'Grilled skewers and corn by the fire pit, weather permitting, every evening.', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=900&auto=format&fit=crop' },
-  { id: 'f4', title: 'Candlelight Dinner', description: 'A slow, quiet dinner service on the deck for couples who ask ahead.', image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=900&auto=format&fit=crop' },
 ]
 
 export interface TravelService {

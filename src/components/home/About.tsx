@@ -27,38 +27,29 @@ export default function About() {
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3, duration: 0.6 }}
-              className="glass-card absolute -bottom-8 -right-4 hidden w-56 rounded-2xl p-5 md:block"
+              className="absolute -bottom-8 -right-4 hidden w-56 overflow-hidden rounded-2xl border-4 border-white shadow-xl md:block"
             >
-              <p className="font-display text-3xl" style={{ color: 'var(--color-forest)' }}>15+</p>
-              <p className="mt-1 text-xs font-heading uppercase tracking-wider" style={{ color: 'var(--color-ink-soft)' }}>
-                Years hosting travellers on this hillside
-              </p>
+              <img
+                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=600&auto=format&fit=crop"
+                alt="Sunrise over a valley filled with clouds"
+                className="h-40 w-full object-cover"
+                loading="lazy"
+              />
             </motion.div>
           </motion.div>
 
           <div>
             <SectionHeading
               align="left"
-              eyebrow="Our Story"
-              title="Built by hand, kept quiet on purpose"
-              description="Raamu Holidays began as a single stone cabin built by our grandfather on a ridge above Vattakanal. Three generations later it has grown into five rooms and a shared garden — but the intention hasn't changed: a small, honestly-run stay where the mountain does the talking."
+              eyebrow="About Us"
+              title="About our property"
+              description="Our property is designed to offer pleasant comfort and complete privacy for every guest. Each room features its own private valley-view balcony, allowing guests to relax and enjoy peaceful moments surrounded by nature."
             />
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className="mt-4 max-w-lg text-base leading-relaxed"
-              style={{ color: 'var(--color-ink-soft)' }}
-            >
-              Every room is built from local timber and stone, warmed by wood fires, and looked after
-              by the same family that has lived on this land for decades.
-            </motion.p>
 
             <div className="mt-10 grid grid-cols-3 gap-6 border-t pt-8" style={{ borderColor: 'rgba(107,74,50,0.15)' }}>
-              <AnimatedCounter value={15} suffix="+" label="Years Hosting" />
-              <AnimatedCounter value={2400} suffix="+" label="Happy Guests" />
-              <AnimatedCounter value={4} suffix=".9" label="Google Rating" />
+              <AnimatedCounter value={6} label="Private Rooms" />
+              <AnimatedCounter value={6} label="Valley-view Balconies" />
+              <AnimatedCounter value={24} suffix="/7" label="Hot Water" />
             </div>
           </div>
         </div>

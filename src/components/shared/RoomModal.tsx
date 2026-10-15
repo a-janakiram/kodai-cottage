@@ -5,6 +5,7 @@ import { FaWhatsapp } from 'react-icons/fa'
 import type { Room } from '../../data/rooms'
 import { getWhatsAppLink } from '../../utils/whatsapp'
 import BookingForm from './BookingForm'
+import ImagePlaceholder from './ImagePlaceholder'
 
 interface RoomModalProps {
   room: Room | null
@@ -58,16 +59,20 @@ export default function RoomModal({ room, onClose }: RoomModalProps) {
             {/* Gallery */}
             <div className="relative h-64 md:h-96 overflow-hidden rounded-t-2xl">
               <AnimatePresence mode="wait">
-                <motion.img
-                  key={activeImage}
-                  src={room.images[activeImage]}
-                  alt={`${room.name} view ${activeImage + 1}`}
-                  initial={{ opacity: 0, scale: 1.05 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="h-full w-full object-cover"
-                />
+                {room.images[activeImage] ? (
+                  <motion.img
+                    key={activeImage}
+                    src={room.images[activeImage]}
+                    alt={`${room.name} view ${activeImage + 1}`}
+                    initial={{ opacity: 0, scale: 1.05 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.5 }}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <ImagePlaceholder key="placeholder" label={`Room ${room.name} photos coming soon`} iconSize={56} />
+                )}
               </AnimatePresence>
               <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
                 {room.images.map((_, i) => (

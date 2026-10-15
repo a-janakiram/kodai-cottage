@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { FiUsers, FiArrowRight } from 'react-icons/fi'
+import { FiUsers, FiArrowRight, FiCoffee } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa'
 import { rooms } from '../data/rooms'
 import type { Room } from '../data/rooms'
 import RoomModal from '../components/shared/RoomModal'
 import SectionHeading from '../components/shared/SectionHeading'
+import ImagePlaceholder from '../components/shared/ImagePlaceholder'
 import { getWhatsAppLink } from '../utils/whatsapp'
 
 export default function Rooms() {
@@ -16,8 +17,8 @@ export default function Rooms() {
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         <SectionHeading
           eyebrow="Our Rooms"
-          title="Five rooms, five different mornings"
-          description="Every room is built and furnished differently — browse the details, then book directly or ask us on WhatsApp."
+          title="Six rooms, six private balconies"
+          description="Every room has its own dedicated valley-view balcony and includes breakfast — browse the details, then book directly or ask us on WhatsApp."
         />
 
         <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -34,13 +35,17 @@ export default function Rooms() {
             >
               <button onClick={() => setActiveRoom(room)} className="block w-full text-left">
                 <div className="relative h-60 overflow-hidden">
-                  <motion.img
-                    src={room.images[0]}
-                    alt={room.name}
-                    whileHover={{ scale: 1.08 }}
-                    transition={{ duration: 0.7 }}
-                    className="h-full w-full object-cover"
-                  />
+                  {room.images[0] ? (
+                    <motion.img
+                      src={room.images[0]}
+                      alt={room.name}
+                      whileHover={{ scale: 1.08 }}
+                      transition={{ duration: 0.7 }}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <ImagePlaceholder label={`Room ${room.name} photo coming soon`} />
+                  )}
                   <span
                     className="absolute right-4 top-4 rounded-full px-3 py-1 text-xs font-heading font-semibold"
                     style={{ background: 'rgba(246,243,234,0.92)', color: 'var(--color-bark)' }}
@@ -56,8 +61,11 @@ export default function Rooms() {
                   <p className="mt-2 line-clamp-2 text-sm leading-relaxed" style={{ color: 'var(--color-ink-soft)' }}>
                     {room.description}
                   </p>
-                  <div className="mt-4 flex items-center gap-1.5 text-sm" style={{ color: 'var(--color-ink-soft)' }}>
-                    <FiUsers /> {room.capacity}
+                  <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm" style={{ color: 'var(--color-ink-soft)' }}>
+                    <span className="flex items-center gap-1.5"><FiUsers /> {room.capacity}</span>
+                    <span className="flex items-center gap-1.5">
+                      <FiCoffee style={{ color: 'var(--color-gold)' }} /> {room.foodIncluded}
+                    </span>
                   </div>
                 </div>
               </button>

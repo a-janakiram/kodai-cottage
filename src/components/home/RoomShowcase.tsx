@@ -4,11 +4,12 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import { Navigation, Autoplay } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/navigation'
-import { FiArrowRight } from 'react-icons/fi'
+import { FiArrowRight, FiCoffee } from 'react-icons/fi'
 import { rooms } from '../../data/rooms'
 import type { Room } from '../../data/rooms'
 import SectionHeading from '../shared/SectionHeading'
 import RoomModal from '../shared/RoomModal'
+import ImagePlaceholder from '../shared/ImagePlaceholder'
 
 export default function RoomShowcase() {
   const [activeRoom, setActiveRoom] = useState<Room | null>(null)
@@ -19,7 +20,7 @@ export default function RoomShowcase() {
         <SectionHeading
           eyebrow="Stay With Us"
           title="Rooms built around the view"
-          description="Each room is different in shape and light — pick the one that matches how you want the mountain to greet you."
+          description="Six rooms, each with its own private valley-view balcony — pick the one that suits your stay."
         />
       </div>
 
@@ -50,13 +51,17 @@ export default function RoomShowcase() {
                 style={{ boxShadow: 'var(--shadow-card)' }}
               >
                 <div className="relative h-72 overflow-hidden">
-                  <motion.img
-                    src={room.images[0]}
-                    alt={room.name}
-                    className="h-full w-full object-cover"
-                    whileHover={{ scale: 1.08 }}
-                    transition={{ duration: 0.7 }}
-                  />
+                  {room.images[0] ? (
+                    <motion.img
+                      src={room.images[0]}
+                      alt={room.name}
+                      className="h-full w-full object-cover"
+                      whileHover={{ scale: 1.08 }}
+                      transition={{ duration: 0.7 }}
+                    />
+                  ) : (
+                    <ImagePlaceholder label={`Room ${room.name} photo coming soon`} />
+                  )}
                   <div
                     className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                     style={{ background: 'linear-gradient(180deg, transparent 40%, rgba(13,32,25,0.55) 100%)' }}
@@ -75,6 +80,9 @@ export default function RoomShowcase() {
                   </h3>
                   <p className="mt-2 text-sm" style={{ color: 'var(--color-ink-soft)' }}>
                     {room.capacity}
+                  </p>
+                  <p className="mt-1.5 flex items-center gap-1.5 text-sm" style={{ color: 'var(--color-ink-soft)' }}>
+                    <FiCoffee style={{ color: 'var(--color-gold)' }} /> {room.foodIncluded}
                   </p>
                   <span
                     className="mt-4 inline-flex items-center gap-1.5 text-sm font-heading font-semibold transition-all group-hover:gap-2.5"

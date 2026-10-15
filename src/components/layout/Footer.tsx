@@ -8,7 +8,6 @@ import {
 import {
   OWNER_EMAIL,
   OWNER_PHONE_DISPLAY,
-  OWNER_PHONE_DISPLAY_2,
   ADDRESS,
 } from "../../utils/whatsapp";
 
@@ -95,9 +94,6 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <FiPhone className="shrink-0" /> {OWNER_PHONE_DISPLAY}
-              </li>
-              <li className="flex items-center gap-2">
-                <FiPhone className="shrink-0" /> {OWNER_PHONE_DISPLAY_2}
               </li>
               <li className="flex items-center gap-2">
                 <FiMail className="shrink-0" /> {OWNER_EMAIL}

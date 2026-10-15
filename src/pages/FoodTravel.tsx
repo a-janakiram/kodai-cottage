@@ -15,7 +15,7 @@ export default function FoodTravel() {
             title="Traditional food, cooked fresh"
             description="Breakfast, lunch, dinner, and a campfire BBQ most evenings — all cooked to order by our house kitchen."
           />
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {foodItems.map((item, i) => (
               <motion.div
                 key={item.id}
@@ -27,7 +27,7 @@ export default function FoodTravel() {
                 className="overflow-hidden rounded-2xl bg-white"
                 style={{ boxShadow: 'var(--shadow-card)' }}
               >
-                <div className="h-48 overflow-hidden">
+                <div className="h-88 overflow-hidden">
                   <motion.img
                     src={item.image}
                     alt={item.title}

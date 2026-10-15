@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { galleryImages } from '../../data/content'
 import SectionHeading from '../shared/SectionHeading'
+import ImagePlaceholder from '../shared/ImagePlaceholder'
 
 const preview = galleryImages.slice(0, 6)
 
@@ -22,13 +23,17 @@ export default function GalleryPreview() {
               className={`overflow-hidden rounded-2xl ${i === 0 || i === 3 ? 'row-span-2' : ''}`}
               style={{ aspectRatio: i === 0 || i === 3 ? '1/2' : '1/1' }}
             >
-              <motion.img
-                src={img.src}
-                alt={img.alt}
-                whileHover={{ scale: 1.1 }}
-                transition={{ duration: 0.6 }}
-                className="h-full w-full object-cover"
-              />
+              {img.src ? (
+                <motion.img
+                  src={img.src}
+                  alt={img.alt}
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ duration: 0.6 }}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <ImagePlaceholder label={img.category} />
+              )}
             </motion.div>
           ))}
         </div>

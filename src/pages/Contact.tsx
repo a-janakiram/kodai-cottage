@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiPhone, FiMail, FiChevronDown } from "react-icons/fi";
+import { FiPhone, FiMail, FiChevronDown, FiCheck } from "react-icons/fi";
 import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 import SectionHeading from "../components/shared/SectionHeading";
 import BookingForm from "../components/shared/BookingForm";
@@ -8,22 +8,57 @@ import {
   getWhatsAppLink,
   OWNER_EMAIL,
   OWNER_PHONE_DISPLAY,
-  OWNER_PHONE_DISPLAY_2,
   OWNER_WHATSAPP_NUMBER,
 } from "../utils/whatsapp";
 
-const FAQS = [
+const FAQS: { q: string; a?: string; sections?: { title?: string; items: string[] }[] }[] = [
+  {
+    q: "What is included in your booking?",
+    sections: [
+      {
+        items: [
+          "Booked room with private valley‑view balcony",
+          "24/7 hot water facility in bathroom",
+          "Free Wi‑Fi access",
+          "Complimentary breakfast",
+          "RO‑purified drinking water",
+          "Hot drinking water available upon request",
+          "Electric kettle available upon request",
+        ],
+      },
+    ],
+  },
+  {
+    q: "Which optional services are available?",
+    sections: [
+      {
+        title: "Optional Services (Additional Charges Apply)",
+        items: [
+          "5‑litre mineral water bottle",
+          "Extra bed",
+          "Campfire arrangement",
+          "Guided sightseeing taxi service",
+          "BBQ grill rental with charcoal",
+          "Home‑style lunch/dinner packages",
+          "Birthday/anniversary decoration packages",
+          "Packed lunch for travellers",
+          "Picnic basket service (Sandwich + juice + fruits)",
+          "Trekking guide tie‑up",
+        ],
+      },
+    ],
+  },
   {
     q: "What is the check-in and check-out time?",
-    a: "Check-in is from 12:00 PM and check-out is by 10:00 AM. Early check-in can be arranged on request, subject to availability.",
+    a: "Check-in begins at 12:00 PM and check-out is by 10:00 AM. Early check-in or late check-out can be arranged upon request, subject to room availability.",
   },
   {
     q: "Do you provide pickup from the bus stand or Kodai Road station?",
-    a: "Yes — pickups from Kodaikanal bus stand, Kodai Road railway station, or Madurai airport can be arranged in advance for an additional charge.",
+    a: "Yes - Pickup service is available from the kodaikanal bus stand and the nearest busstop or railway station for an additional charge. Guests are requested to inform us at least 1 day prior to their arrival to arrange the pickup.",
   },
   {
     q: "Is food included in the room price?",
-    a: "Most rooms include breakfast. Lunch, dinner, and campfire BBQ can be added when you book, or requested once you arrive.",
+    a: "Each room booking includes complimentary breakfast. Guests may order lunch, dinner, or BBQ separately. Please note that all meals are prepared fresh upon order, so guests are kindly requested to pre book their meal at least 2 hours before the intended serving time.",
   },
   {
     q: "Can you arrange sightseeing and trekking guides?",
@@ -31,7 +66,7 @@ const FAQS = [
   },
   {
     q: "Is the property suitable for families with children?",
-    a: "Yes, the Pinewood Family Cottage and Birchwood Room are both set up for families, with extra beds available on request.",
+    a: "Properties and homestays under Raamu Holidays are fully suitable for families with children and infants. We also provide complimentary access to our kitchen so parents can prepare fresh food for infants whenever needed.",
   },
 ];
 
@@ -93,10 +128,6 @@ export default function Contact() {
                 <li className="flex items-center gap-2">
                   <FiPhone style={{ color: "var(--color-bark)" }} />{" "}
                   {OWNER_PHONE_DISPLAY}
-                </li>
-                <li className="flex items-center gap-2">
-                  <FiPhone style={{ color: "var(--color-bark)" }} />{" "}
-                  {OWNER_PHONE_DISPLAY_2}
                 </li>
                 <li className="flex items-center gap-2">
                   <FiMail style={{ color: "var(--color-bark)" }} />{" "}
@@ -199,7 +230,7 @@ export default function Contact() {
                 </button>
                 <AnimatePresence>
                   {openFaq === i && (
-                    <motion.p
+                    <motion.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
@@ -207,8 +238,31 @@ export default function Contact() {
                       className="overflow-hidden pt-3 text-sm leading-relaxed"
                       style={{ color: "var(--color-ink-soft)" }}
                     >
-                      {faq.a}
-                    </motion.p>
+                      {faq.a && <p>{faq.a}</p>}
+                      {faq.sections?.map((section, si) => (
+                        <div key={si}>
+                          {section.title && (
+                            <p
+                              className="mb-2 font-heading font-semibold"
+                              style={{ color: "var(--color-forest)" }}
+                            >
+                              {section.title}
+                            </p>
+                          )}
+                          <ul className="space-y-1.5">
+                            {section.items.map((item) => (
+                              <li key={item} className="flex items-start gap-2">
+                                <FiCheck
+                                  className="mt-1 shrink-0"
+                                  style={{ color: "var(--color-gold)" }}
+                                />
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </motion.div>
                   )}
                 </AnimatePresence>
               </div>

@@ -6,7 +6,7 @@ const REASONS = [
   {
     icon: FiFeather,
     title: 'Quiet by design',
-    text: 'Only five rooms on the property, spaced apart so no one hears anyone else\u2019s morning.',
+    text: 'Only six rooms on the property, each with its own private balcony, so everyone gets complete privacy.',
   },
   {
     icon: FiHeart,

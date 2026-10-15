@@ -4,6 +4,7 @@ import { FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 import { galleryImages } from '../data/content'
 import type { GalleryImage } from '../data/content'
 import SectionHeading from '../components/shared/SectionHeading'
+import ImagePlaceholder from '../components/shared/ImagePlaceholder'
 
 const CATEGORIES: Array<GalleryImage['category'] | 'All'> = [
   'All',
@@ -38,7 +39,7 @@ export default function Gallery() {
         <SectionHeading
           eyebrow="Gallery"
           title="The property, in every season"
-          description="Rooms, food, campfires, and the trails around us — filtered by what you want to see."
+          description="Rooms, food, campfires, and the trails around us — photos are coming soon."
         />
 
         <div className="mt-10 flex flex-wrap justify-center gap-2.5">
@@ -71,7 +72,11 @@ export default function Gallery() {
                 onClick={() => openLightbox(img.id)}
                 className="mb-4 block w-full overflow-hidden rounded-2xl"
               >
-                <img src={img.src} alt={img.alt} className="w-full object-cover" loading="lazy" />
+                {img.src ? (
+                  <img src={img.src} alt={img.alt} className="w-full object-cover" loading="lazy" />
+                ) : (
+                  <ImagePlaceholder label={img.category} className="aspect-[4/3]" />
+                )}
               </motion.button>
             ))}
           </AnimatePresence>
@@ -101,16 +106,25 @@ export default function Gallery() {
             >
               <FiChevronLeft size={22} />
             </button>
-            <motion.img
-              key={filtered[lightboxIndex].id}
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.35 }}
-              src={filtered[lightboxIndex].src}
-              alt={filtered[lightboxIndex].alt}
-              onClick={(e) => e.stopPropagation()}
-              className="max-h-[85vh] max-w-[90vw] rounded-xl object-contain"
-            />
+            {filtered[lightboxIndex].src ? (
+              <motion.img
+                key={filtered[lightboxIndex].id}
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.35 }}
+                src={filtered[lightboxIndex].src}
+                alt={filtered[lightboxIndex].alt}
+                onClick={(e) => e.stopPropagation()}
+                className="max-h-[85vh] max-w-[90vw] rounded-xl object-contain"
+              />
+            ) : (
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="h-[60vh] w-[85vw] max-w-3xl overflow-hidden rounded-xl"
+              >
+                <ImagePlaceholder label={filtered[lightboxIndex].category} iconSize={64} />
+              </div>
+            )}
             <button
               onClick={(e) => { e.stopPropagation(); step(1) }}
               aria-label="Next image"
