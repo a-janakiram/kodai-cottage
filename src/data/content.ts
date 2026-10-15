@@ -12,6 +12,7 @@ export const facilities: Facility[] = [
   { id: 'view', title: 'Mountain View', icon: 'mountain' },
   { id: 'family', title: 'Family Friendly', icon: 'family' },
   { id: 'food', title: 'Home-style Food', icon: 'food' },
+  { id: 'infant', title: 'Baby Kitchen Access', icon: 'infant' },
   { id: 'guide', title: 'Local Guide', icon: 'guide' },
   { id: 'support', title: '24/7 Support', icon: 'support' },
 ]

@@ -13,7 +13,7 @@ export default function FoodExperience() {
           description="No buffet line — every meal is cooked to order using produce from the local Kodaikanal market."
         />
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {foodItems.map((item, i) => (
             <motion.div
               key={item.id}
@@ -23,7 +23,7 @@ export default function FoodExperience() {
               transition={{ duration: 0.6, delay: i * 0.1 }}
               className="group relative overflow-hidden rounded-2xl"
             >
-              <div className="relative h-64 overflow-hidden">
+              <div className="relative h-86 overflow-hidden">
                 <motion.img
                   src={item.image}
                   alt={item.title}

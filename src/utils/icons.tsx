@@ -9,7 +9,7 @@ import {
   FiSun,
   FiCompass,
 } from 'react-icons/fi'
-import { GiCampfire, GiMountainRoad, GiPineTree, GiWaterfall, GiHiking, GiTreeBranch } from 'react-icons/gi'
+import { GiCampfire, GiMountainRoad, GiPineTree, GiWaterfall, GiHiking, GiTreeBranch, GiBabyBottle } from 'react-icons/gi'
 import { FaCarSide, FaMotorcycle, FaPlaneArrival } from 'react-icons/fa'
 import type { IconType } from 'react-icons'
 
@@ -21,6 +21,7 @@ export const iconMap: Record<string, IconType> = {
   mountain: GiMountainRoad,
   family: FiUsers,
   food: FiCoffee,
+  infant: GiBabyBottle,
   guide: FiCompass,
   garden: GiTreeBranch,
   support: FiHeadphones,
