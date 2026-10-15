@@ -4,6 +4,7 @@ import { FiX, FiCheck } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa'
 import type { Room } from '../../data/rooms'
 import { getWhatsAppLink } from '../../utils/whatsapp'
+import { formatINR } from '../../utils/pricing'
 import BookingForm from './BookingForm'
 import ImagePlaceholder from './ImagePlaceholder'
 
@@ -99,12 +100,22 @@ export default function RoomModal({ room, onClose }: RoomModalProps) {
                       {room.name}
                     </h3>
                     <div className="text-right">
-                      <span className="font-display text-2xl" style={{ color: 'var(--color-bark)' }}>
-                        ₹{room.price.toLocaleString('en-IN')}
-                      </span>
-                      <span className="text-sm" style={{ color: 'var(--color-ink-soft)' }}>
-                        {' '}/ night
-                      </span>
+                      <p>
+                        <span className="font-display text-2xl" style={{ color: 'var(--color-bark)' }}>
+                          {formatINR(room.price.weekday)}
+                        </span>
+                        <span className="text-sm" style={{ color: 'var(--color-ink-soft)' }}>
+                          {' '}/ night · Sun–Thu
+                        </span>
+                      </p>
+                      <p>
+                        <span className="font-display text-2xl" style={{ color: 'var(--color-bark)' }}>
+                          {formatINR(room.price.weekend)}
+                        </span>
+                        <span className="text-sm" style={{ color: 'var(--color-ink-soft)' }}>
+                          {' '}/ night · Fri &amp; Sat
+                        </span>
+                      </p>
                     </div>
                   </div>
 
@@ -114,7 +125,10 @@ export default function RoomModal({ room, onClose }: RoomModalProps) {
 
                   <div className="mt-6 grid grid-cols-2 gap-4 text-sm md:grid-cols-4">
                     <InfoBlock label="Occupancy" value={room.capacity} />
-                    <InfoBlock label="Extra Bed" value={room.extraBed} />
+                    <InfoBlock
+                      label="Extra Bed"
+                      value={`${formatINR(room.extraBedPrice.weekday)} (Sun–Thu) · ${formatINR(room.extraBedPrice.weekend)} (Fri & Sat)`}
+                    />
                     <InfoBlock label="Food" value={room.foodIncluded} />
                     <InfoBlock label="Check In / Out" value={`${room.checkIn} – ${room.checkOut}`} />
                   </div>
@@ -154,7 +168,7 @@ export default function RoomModal({ room, onClose }: RoomModalProps) {
                       <span>Book Now</span>
                     </button>
                     <a
-                     href={getWhatsAppLink({ room: room.name, pricePerNight: room.price })}
+                     href={getWhatsAppLink({ room: room.name })}
                       target="_blank"
                       rel="noreferrer"
                       className="flex flex-1 items-center justify-center gap-2 rounded-full border px-6 py-3 font-heading text-sm font-semibold tracking-wide transition-colors hover:bg-[#25D366] hover:text-white"
@@ -165,7 +179,7 @@ export default function RoomModal({ room, onClose }: RoomModalProps) {
                   </div>
                 </>
               ) : (
-                <BookingForm roomName={room.name} roomPrice={room.price} onBack={() => setShowBooking(false)} />
+                <BookingForm room={room} onBack={() => setShowBooking(false)} />
               )}
             </div>
           </motion.div>

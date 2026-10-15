@@ -10,6 +10,7 @@ import type { Room } from '../../data/rooms'
 import SectionHeading from '../shared/SectionHeading'
 import RoomModal from '../shared/RoomModal'
 import ImagePlaceholder from '../shared/ImagePlaceholder'
+import RoomPriceBadge from '../shared/RoomPriceBadge'
 
 export default function RoomShowcase() {
   const [activeRoom, setActiveRoom] = useState<Room | null>(null)
@@ -66,12 +67,7 @@ export default function RoomShowcase() {
                     className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                     style={{ background: 'linear-gradient(180deg, transparent 40%, rgba(13,32,25,0.55) 100%)' }}
                   />
-                  <span
-                    className="absolute right-4 top-4 rounded-full px-3 py-1 text-xs font-heading font-semibold"
-                    style={{ background: 'rgba(246,243,234,0.92)', color: 'var(--color-bark)' }}
-                  >
-                    ₹{room.price.toLocaleString('en-IN')}/night
-                  </span>
+                  <RoomPriceBadge price={room.price} />
                 </div>
                 <div className="p-6" style={{ background: '#fff' }}>
                   <p className="eyebrow">{room.tagline}</p>

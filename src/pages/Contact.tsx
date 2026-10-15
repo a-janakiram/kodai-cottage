@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiPhone, FiMail, FiChevronDown, FiCheck } from "react-icons/fi";
+import { FiPhone, FiMail, FiChevronDown, FiCheck, FiMapPin } from "react-icons/fi";
 import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 import SectionHeading from "../components/shared/SectionHeading";
 import BookingForm from "../components/shared/BookingForm";
@@ -182,7 +182,7 @@ export default function Contact() {
             >
               <iframe
                 title="Raamu Holidays location map"
-                src="https://www.google.com/maps?q=Kodaikanal,Tamil+Nadu&output=embed"
+                src="https://www.google.com/maps?q=Raamu+Residency,+23/2C-1G,+Karmelpuram+Main+Road,+Kodaikanal,+Tamil+Nadu+624101,+India&ftid=0x3b07672366fd5795:0x6b9231fb68447464&output=embed"
                 width="100%"
                 height="280"
                 style={{ border: 0 }}
@@ -190,6 +190,15 @@ export default function Contact() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
+            <a
+              href="https://maps.app.goo.gl/EBvoUwRQpoASMxHs9?g_st=ic"
+              target="_blank"
+              rel="noreferrer"
+              className="-mt-3 flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-heading font-semibold"
+              style={{ borderColor: "var(--color-forest)", color: "var(--color-forest)" }}
+            >
+              <FiMapPin /> Open in Google Maps
+            </a>
           </div>
         </div>
 

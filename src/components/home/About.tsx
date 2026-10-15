@@ -17,8 +17,8 @@ export default function About() {
           >
             <div className="relative overflow-hidden rounded-3xl">
               <img
-                src="https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?q=80&w=1200&auto=format&fit=crop"
-                alt="Wooden cottage exterior surrounded by pine trees"
+                src="/images/b1/B1_1.jpg"
+                alt="Private balcony overlooking the Kodaikanal valley"
                 className="h-[420px] w-full object-cover md:h-[520px]"
               />
             </div>
@@ -30,8 +30,8 @@ export default function About() {
               className="absolute -bottom-8 -right-4 hidden w-56 overflow-hidden rounded-2xl border-4 border-white shadow-xl md:block"
             >
               <img
-                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=600&auto=format&fit=crop"
-                alt="Sunrise over a valley filled with clouds"
+                src="/images/b3/B3_1.jpg"
+                alt="Room opening onto its private balcony"
                 className="h-40 w-full object-cover"
                 loading="lazy"
               />

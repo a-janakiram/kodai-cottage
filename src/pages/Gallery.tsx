@@ -21,7 +21,9 @@ export default function Gallery() {
   const [filter, setFilter] = useState<(typeof CATEGORIES)[number]>('All')
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
-  const filtered = filter === 'All' ? galleryImages : galleryImages.filter((g) => g.category === filter)
+  // "All" only shows real photos; a category with no photos yet shows its placeholder tiles.
+  const filtered =
+    filter === 'All' ? galleryImages.filter((g) => g.src) : galleryImages.filter((g) => g.category === filter)
 
   const openLightbox = (id: string) => {
     const idx = filtered.findIndex((g) => g.id === id)
@@ -39,7 +41,7 @@ export default function Gallery() {
         <SectionHeading
           eyebrow="Gallery"
           title="The property, in every season"
-          description="Rooms, food, campfires, and the trails around us — photos are coming soon."
+          description="Our rooms and their private balconies — more photos of the food, campfires and trails are coming soon."
         />
 
         <div className="mt-10 flex flex-wrap justify-center gap-2.5">

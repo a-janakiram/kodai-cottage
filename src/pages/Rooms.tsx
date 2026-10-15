@@ -7,6 +7,7 @@ import type { Room } from '../data/rooms'
 import RoomModal from '../components/shared/RoomModal'
 import SectionHeading from '../components/shared/SectionHeading'
 import ImagePlaceholder from '../components/shared/ImagePlaceholder'
+import RoomPriceBadge from '../components/shared/RoomPriceBadge'
 import { getWhatsAppLink } from '../utils/whatsapp'
 
 export default function Rooms() {
@@ -46,12 +47,7 @@ export default function Rooms() {
                   ) : (
                     <ImagePlaceholder label={`Room ${room.name} photo coming soon`} />
                   )}
-                  <span
-                    className="absolute right-4 top-4 rounded-full px-3 py-1 text-xs font-heading font-semibold"
-                    style={{ background: 'rgba(246,243,234,0.92)', color: 'var(--color-bark)' }}
-                  >
-                    ₹{room.price.toLocaleString('en-IN')}/night
-                  </span>
+                  <RoomPriceBadge price={room.price} />
                 </div>
                 <div className="p-6">
                   <p className="eyebrow">{room.tagline}</p>

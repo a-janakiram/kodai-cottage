@@ -1,3 +1,6 @@
+import { rooms } from './rooms'
+import { getOwnRoomImages } from './roomImages'
+
 export interface Facility {
   id: string
   title: string
@@ -72,20 +75,39 @@ export interface GalleryImage {
   alt: string
 }
 
-export const galleryImages: GalleryImage[] = [
-  { id: 'g1', category: 'Rooms', alt: 'Room interior' },
+const placeholderImages: GalleryImage[] = [
   { id: 'g2', category: 'Nature', alt: 'Pine forest in fog' },
   { id: 'g3', category: 'Food', alt: 'Traditional South Indian breakfast' },
   { id: 'g4', category: 'Campfire', alt: 'Evening campfire' },
   { id: 'g5', category: 'View', alt: 'Sunrise over the Palani hills' },
   { id: 'g6', category: 'Family', alt: 'Family on the garden lawn' },
   { id: 'g7', category: 'Travel', alt: "Coaker's Walk trail" },
-  { id: 'g8', category: 'Rooms', alt: 'Room with private balcony' },
   { id: 'g9', category: 'Nature', alt: 'Kodaikanal lake' },
   { id: 'g10', category: 'Food', alt: 'BBQ grill spread' },
   { id: 'g11', category: 'View', alt: 'Valley view from the property' },
   { id: 'g12', category: 'Campfire', alt: 'Guests around the fire pit' },
 ]
+
+// Real room photos, interleaved so consecutive tiles show different rooms.
+function buildRoomPhotos(): GalleryImage[] {
+  const perRoom = rooms.map((room) => ({
+    room,
+    photos: getOwnRoomImages(room.id),
+  }))
+  const result: GalleryImage[] = []
+  const longest = Math.max(0, ...perRoom.map((r) => r.photos.length))
+  for (let i = 0; i < longest; i++) {
+    for (const { room, photos } of perRoom) {
+      if (photos[i]) {
+        result.push({ id: `room-${room.id}-${i + 1}`, category: 'Rooms', src: photos[i], alt: `Room ${room.name} - photo ${i + 1}` })
+      }
+    }
+  }
+  return result
+}
+
+// Categories without photos yet keep a placeholder tile until images are added.
+export const galleryImages: GalleryImage[] = [...buildRoomPhotos(), ...placeholderImages]
 
 export interface Attraction {
   id: string

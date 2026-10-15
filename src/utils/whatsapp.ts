@@ -12,7 +12,7 @@ export interface BookingDetails {
   name?: string
   phone?: string
   nights?: number
-  pricePerNight?: number
+  rateLines?: string[]
   totalAmount?: number
 }
 
@@ -30,8 +30,7 @@ export function calculateNights(checkIn?: string, checkOut?: string): number {
 
 export function buildWhatsAppBookingMessage(details: BookingDetails): string {
   const nights = details.nights ?? calculateNights(details.checkIn, details.checkOut)
-  const hasAmount = !!details.pricePerNight && nights > 0
-  const totalAmount = details.totalAmount ?? (hasAmount ? (details.pricePerNight as number) * nights : undefined)
+  const hasAmount = !!details.rateLines?.length && details.totalAmount !== undefined && nights > 0
 
   const lines = [
     'Hello,',
@@ -47,12 +46,8 @@ export function buildWhatsAppBookingMessage(details: BookingDetails): string {
     `Phone: ${details.phone ?? ''}`,
   ]
 
-  if (hasAmount && totalAmount !== undefined) {
-    lines.push(
-      '',
-      `Rate: ${formatINR(details.pricePerNight as number)} x ${nights} night${nights > 1 ? 's' : ''}`,
-      `Total Amount: ${formatINR(totalAmount)}`,
-    )
+  if (hasAmount) {
+    lines.push('', ...(details.rateLines as string[]).map((l) => `Rate: ${l}`), `Total Amount: ${formatINR(details.totalAmount as number)}`)
   }
 
   lines.push('', 'Please confirm availability and share the QR code / payment details to complete the booking.', '', 'Thank you.')

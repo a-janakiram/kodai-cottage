@@ -4,7 +4,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { FiArrowLeft, FiCheckCircle } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa'
 import { getWhatsAppLink, calculateNights } from '../../utils/whatsapp'
+import { describeQuote, formatINR, quoteStay } from '../../utils/pricing'
 import { rooms } from '../../data/rooms'
+import type { Room } from '../../data/rooms'
 
 interface BookingFormValues {
   name: string
@@ -19,15 +21,14 @@ interface BookingFormValues {
 }
 
 interface BookingFormProps {
-  roomName?: string
-  roomPrice?: number
+  room?: Room
   onBack?: () => void
 }
 
-export default function BookingForm({ roomName, roomPrice, onBack }: BookingFormProps) {
+export default function BookingForm({ room, onBack }: BookingFormProps) {
   const [submitted, setSubmitted] = useState(false)
   const [submittedValues, setSubmittedValues] = useState<BookingFormValues | null>(null)
-  const showRoomPicker = !roomName
+  const showRoomPicker = !room
 
   const {
     register,
@@ -42,12 +43,14 @@ export default function BookingForm({ roomName, roomPrice, onBack }: BookingForm
   const watchedCheckIn = watch('checkIn')
   const watchedCheckOut = watch('checkOut')
 
-  const selectedRoom = showRoomPicker ? rooms.find((r) => r.id === watchedRoomId) : undefined
-  const effectiveRoomName = roomName ?? selectedRoom?.name
-  const effectivePrice = roomPrice ?? selectedRoom?.price
+  const effectiveRoom = room ?? rooms.find((r) => r.id === watchedRoomId)
+  const effectiveRoomName = effectiveRoom?.name
 
-  const nights = useMemo(() => calculateNights(watchedCheckIn, watchedCheckOut), [watchedCheckIn, watchedCheckOut])
-  const totalAmount = effectivePrice && nights > 0 ? effectivePrice * nights : undefined
+  const quote = useMemo(
+    () => (effectiveRoom ? quoteStay(effectiveRoom, watchedCheckIn, watchedCheckOut) : null),
+    [effectiveRoom, watchedCheckIn, watchedCheckOut],
+  )
+  const totalAmount = quote?.total
 
   const onSubmit = async (data: BookingFormValues) => {
     // In production this posts to an API endpoint or EmailJS.
@@ -59,10 +62,11 @@ export default function BookingForm({ roomName, roomPrice, onBack }: BookingForm
 
   if (submitted && submittedValues) {
     const finalNights = calculateNights(submittedValues.checkIn, submittedValues.checkOut)
-    const finalRoom = showRoomPicker ? rooms.find((r) => r.id === submittedValues.roomId) : undefined
-    const finalRoomName = roomName ?? finalRoom?.name
-    const finalPrice = roomPrice ?? finalRoom?.price
-    const finalTotal = finalPrice && finalNights > 0 ? finalPrice * finalNights : undefined
+    const finalRoom = room ?? rooms.find((r) => r.id === submittedValues.roomId)
+    const finalRoomName = finalRoom?.name
+    const finalQuote = finalRoom ? quoteStay(finalRoom, submittedValues.checkIn, submittedValues.checkOut) : null
+    const finalTotal = finalQuote?.total
+    const finalRateLines = finalRoom && finalQuote ? describeQuote(finalRoom, finalQuote) : []
 
     return (
       <motion.div
@@ -88,11 +92,11 @@ export default function BookingForm({ roomName, roomPrice, onBack }: BookingForm
 
         {finalTotal !== undefined && (
           <div className="mt-5 w-full max-w-xs rounded-2xl bg-white/70 p-4 text-left text-sm">
-            <div className="flex justify-between" style={{ color: 'var(--color-ink-soft)' }}>
-              <span>
-                ₹{finalPrice?.toLocaleString('en-IN')} × {finalNights} night{finalNights > 1 ? 's' : ''}
-              </span>
-            </div>
+            {finalRateLines.map((line) => (
+              <div key={line} className="flex justify-between" style={{ color: 'var(--color-ink-soft)' }}>
+                <span>{line}</span>
+              </div>
+            ))}
             <div className="mt-1 flex justify-between font-heading font-semibold" style={{ color: 'var(--color-forest)' }}>
               <span>Total Amount</span>
               <span>₹{finalTotal.toLocaleString('en-IN')}</span>
@@ -110,7 +114,7 @@ export default function BookingForm({ roomName, roomPrice, onBack }: BookingForm
             name: submittedValues.name,
             phone: submittedValues.phone,
             nights: finalNights,
-            pricePerNight: finalPrice,
+            rateLines: finalRateLines,
             totalAmount: finalTotal,
           })}
           target="_blank"
@@ -147,7 +151,7 @@ export default function BookingForm({ roomName, roomPrice, onBack }: BookingForm
             <select {...register('roomId', { required: true })} className="form-input">
               {rooms.map((r) => (
                 <option key={r.id} value={r.id}>
-                  {r.name} — ₹{r.price.toLocaleString('en-IN')}/night
+                  {r.name} — from {formatINR(r.price.weekday)}/night
                 </option>
               ))}
             </select>
@@ -201,11 +205,13 @@ export default function BookingForm({ roomName, roomPrice, onBack }: BookingForm
               className="sm:col-span-2 overflow-hidden rounded-2xl"
               style={{ background: 'rgba(201,162,39,0.12)' }}
             >
-              <div className="flex items-center justify-between p-4 text-sm">
-                <span style={{ color: 'var(--color-ink-soft)' }}>
-                  ₹{effectivePrice?.toLocaleString('en-IN')} × {nights} night{nights > 1 ? 's' : ''}
+              <div className="flex items-start justify-between gap-4 p-4 text-sm">
+                <span className="space-y-0.5" style={{ color: 'var(--color-ink-soft)' }}>
+                  {effectiveRoom &&
+                    quote &&
+                    describeQuote(effectiveRoom, quote).map((line) => <span key={line} className="block">{line}</span>)}
                 </span>
-                <span className="font-heading text-base font-semibold" style={{ color: 'var(--color-forest)' }}>
+                <span className="shrink-0 font-heading text-base font-semibold" style={{ color: 'var(--color-forest)' }}>
                   Total ₹{totalAmount.toLocaleString('en-IN')}
                 </span>
               </div>
