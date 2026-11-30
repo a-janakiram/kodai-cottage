@@ -4,7 +4,6 @@ import { FiX, FiCheck } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa'
 import type { Room } from '../../data/rooms'
 import { getWhatsAppLink } from '../../utils/whatsapp'
-import { formatINR } from '../../utils/pricing'
 import BookingForm from './BookingForm'
 import ImagePlaceholder from './ImagePlaceholder'
 
@@ -99,36 +98,14 @@ export default function RoomModal({ room, onClose }: RoomModalProps) {
                     <h3 className="font-display text-3xl md:text-4xl" style={{ color: 'var(--color-forest)' }}>
                       {room.name}
                     </h3>
-                    <div className="text-right">
-                      <p>
-                        <span className="font-display text-2xl" style={{ color: 'var(--color-bark)' }}>
-                          {formatINR(room.price.weekday)}
-                        </span>
-                        <span className="text-sm" style={{ color: 'var(--color-ink-soft)' }}>
-                          {' '}/ night · Sun–Thu
-                        </span>
-                      </p>
-                      <p>
-                        <span className="font-display text-2xl" style={{ color: 'var(--color-bark)' }}>
-                          {formatINR(room.price.weekend)}
-                        </span>
-                        <span className="text-sm" style={{ color: 'var(--color-ink-soft)' }}>
-                          {' '}/ night · Fri &amp; Sat
-                        </span>
-                      </p>
-                    </div>
                   </div>
 
                   <p className="mt-4 leading-relaxed" style={{ color: 'var(--color-ink-soft)' }}>
                     {room.description}
                   </p>
 
-                  <div className="mt-6 grid grid-cols-2 gap-4 text-sm md:grid-cols-4">
+                  <div className="mt-6 grid grid-cols-2 gap-4 text-sm md:grid-cols-3">
                     <InfoBlock label="Occupancy" value={room.capacity} />
-                    <InfoBlock
-                      label="Extra Bed"
-                      value={`${formatINR(room.extraBedPrice.weekday)} (Sun–Thu) · ${formatINR(room.extraBedPrice.weekend)} (Fri & Sat)`}
-                    />
                     <InfoBlock label="Food" value={room.foodIncluded} />
                     <InfoBlock label="Check In / Out" value={`${room.checkIn} – ${room.checkOut}`} />
                   </div>

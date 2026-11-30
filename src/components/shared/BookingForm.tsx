@@ -1,10 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiArrowLeft, FiCheckCircle } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa'
 import { getWhatsAppLink, calculateNights } from '../../utils/whatsapp'
-import { describeQuote, formatINR, quoteStay } from '../../utils/pricing'
 import { rooms } from '../../data/rooms'
 import type { Room } from '../../data/rooms'
 
@@ -40,17 +39,9 @@ export default function BookingForm({ room, onBack }: BookingFormProps) {
   })
 
   const watchedRoomId = watch('roomId')
-  const watchedCheckIn = watch('checkIn')
-  const watchedCheckOut = watch('checkOut')
 
   const effectiveRoom = room ?? rooms.find((r) => r.id === watchedRoomId)
   const effectiveRoomName = effectiveRoom?.name
-
-  const quote = useMemo(
-    () => (effectiveRoom ? quoteStay(effectiveRoom, watchedCheckIn, watchedCheckOut) : null),
-    [effectiveRoom, watchedCheckIn, watchedCheckOut],
-  )
-  const totalAmount = quote?.total
 
   const onSubmit = async (data: BookingFormValues) => {
     // In production this posts to an API endpoint or EmailJS.
@@ -64,9 +55,6 @@ export default function BookingForm({ room, onBack }: BookingFormProps) {
     const finalNights = calculateNights(submittedValues.checkIn, submittedValues.checkOut)
     const finalRoom = room ?? rooms.find((r) => r.id === submittedValues.roomId)
     const finalRoomName = finalRoom?.name
-    const finalQuote = finalRoom ? quoteStay(finalRoom, submittedValues.checkIn, submittedValues.checkOut) : null
-    const finalTotal = finalQuote?.total
-    const finalRateLines = finalRoom && finalQuote ? describeQuote(finalRoom, finalQuote) : []
 
     return (
       <motion.div
@@ -86,23 +74,9 @@ export default function BookingForm({ room, onBack }: BookingFormProps) {
         </h4>
         <p className="mt-2 max-w-sm text-sm" style={{ color: 'var(--color-ink-soft)' }}>
           We've received your booking request for {finalRoomName ?? 'Raamu Holidays'}. Send it on
-          WhatsApp to confirm instantly — the owner will reply with a QR code to complete payment for
-          the amount below.
+          WhatsApp to confirm instantly — the owner will reply with the rates and a QR code to
+          complete payment.
         </p>
-
-        {finalTotal !== undefined && (
-          <div className="mt-5 w-full max-w-xs rounded-2xl bg-white/70 p-4 text-left text-sm">
-            {finalRateLines.map((line) => (
-              <div key={line} className="flex justify-between" style={{ color: 'var(--color-ink-soft)' }}>
-                <span>{line}</span>
-              </div>
-            ))}
-            <div className="mt-1 flex justify-between font-heading font-semibold" style={{ color: 'var(--color-forest)' }}>
-              <span>Total Amount</span>
-              <span>₹{finalTotal.toLocaleString('en-IN')}</span>
-            </div>
-          </div>
-        )}
 
         
     <a href={getWhatsAppLink({
@@ -114,8 +88,6 @@ export default function BookingForm({ room, onBack }: BookingFormProps) {
             name: submittedValues.name,
             phone: submittedValues.phone,
             nights: finalNights,
-            rateLines: finalRateLines,
-            totalAmount: finalTotal,
           })}
           target="_blank"
           rel="noreferrer"
@@ -151,7 +123,7 @@ export default function BookingForm({ room, onBack }: BookingFormProps) {
             <select {...register('roomId', { required: true })} className="form-input">
               {rooms.map((r) => (
                 <option key={r.id} value={r.id}>
-                  {r.name} — from {formatINR(r.price.weekday)}/night
+                  {r.name}
                 </option>
               ))}
             </select>
@@ -195,29 +167,6 @@ export default function BookingForm({ room, onBack }: BookingFormProps) {
         <Field label="Special Request" full>
           <textarea {...register('message')} rows={3} className="form-input resize-none" placeholder="Anything we should know?" />
         </Field>
-
-        <AnimatePresence>
-          {totalAmount !== undefined && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="sm:col-span-2 overflow-hidden rounded-2xl"
-              style={{ background: 'rgba(201,162,39,0.12)' }}
-            >
-              <div className="flex items-start justify-between gap-4 p-4 text-sm">
-                <span className="space-y-0.5" style={{ color: 'var(--color-ink-soft)' }}>
-                  {effectiveRoom &&
-                    quote &&
-                    describeQuote(effectiveRoom, quote).map((line) => <span key={line} className="block">{line}</span>)}
-                </span>
-                <span className="shrink-0 font-heading text-base font-semibold" style={{ color: 'var(--color-forest)' }}>
-                  Total ₹{totalAmount.toLocaleString('en-IN')}
-                </span>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
 
         <motion.button
           whileTap={{ scale: 0.97 }}

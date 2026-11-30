@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { FiChevronDown } from 'react-icons/fi'
+// import StartingPriceTag from '../shared/StartingPriceTag'
 
 const HERO_IMAGE =
   'https://images.unsplash.com/photo-1470770903676-69b98201ea1c?q=80&w=2000&auto=format&fit=crop'
@@ -130,6 +131,15 @@ export default function Hero() {
             Explore Rooms
           </Link>
         </motion.div>
+
+        {/* <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.9, duration: 0.7 }}
+          className="mt-7"
+        >
+          <StartingPriceTag variant="light" />
+        </motion.div> */}
       </motion.div>
 
       <motion.div

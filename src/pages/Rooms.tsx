@@ -7,7 +7,6 @@ import type { Room } from '../data/rooms'
 import RoomModal from '../components/shared/RoomModal'
 import SectionHeading from '../components/shared/SectionHeading'
 import ImagePlaceholder from '../components/shared/ImagePlaceholder'
-import RoomPriceBadge from '../components/shared/RoomPriceBadge'
 import { getWhatsAppLink } from '../utils/whatsapp'
 
 export default function Rooms() {
@@ -47,7 +46,6 @@ export default function Rooms() {
                   ) : (
                     <ImagePlaceholder label={`Room ${room.name} photo coming soon`} />
                   )}
-                  <RoomPriceBadge price={room.price} />
                 </div>
                 <div className="p-6">
                   <p className="eyebrow">{room.tagline}</p>

@@ -10,7 +10,7 @@ import type { Room } from '../../data/rooms'
 import SectionHeading from '../shared/SectionHeading'
 import RoomModal from '../shared/RoomModal'
 import ImagePlaceholder from '../shared/ImagePlaceholder'
-import RoomPriceBadge from '../shared/RoomPriceBadge'
+import StartingPriceTag from '../shared/StartingPriceTag'
 
 export default function RoomShowcase() {
   const [activeRoom, setActiveRoom] = useState<Room | null>(null)
@@ -23,6 +23,9 @@ export default function RoomShowcase() {
           title="Rooms built around the view"
           description="Six rooms, each with its own private valley-view balcony — pick the one that suits your stay."
         />
+        <div className="mt-8 text-center">
+          <StartingPriceTag variant="dark" />
+        </div>
       </div>
 
       <div className="mt-16 px-5 md:px-10">
@@ -67,7 +70,6 @@ export default function RoomShowcase() {
                     className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                     style={{ background: 'linear-gradient(180deg, transparent 40%, rgba(13,32,25,0.55) 100%)' }}
                   />
-                  <RoomPriceBadge price={room.price} />
                 </div>
                 <div className="p-6" style={{ background: '#fff' }}>
                   <p className="eyebrow">{room.tagline}</p>
