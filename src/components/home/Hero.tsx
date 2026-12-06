@@ -9,6 +9,8 @@ const HERO_IMAGE =
 
 const PHONE_NUMBER = '6383330469'
 
+const bookingItems = [1, 2, 3, 4]
+
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null)
 
@@ -42,6 +44,7 @@ export default function Hero() {
       ref={ref}
       className="relative h-screen min-h-[700px] w-full overflow-hidden"
     >
+
       {/* Background Image */}
       <motion.div style={{ y }} className="absolute inset-0">
         <img
@@ -59,7 +62,7 @@ export default function Hero() {
         />
       </motion.div>
 
-      {/* Drifting Mist Layers */}
+      {/* Drifting Mist */}
       <motion.div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
         style={{
@@ -119,6 +122,7 @@ export default function Hero() {
         style={{ opacity }}
         className="relative z-10 flex h-full flex-col items-center justify-center px-5 text-center"
       >
+
         {/* Location */}
         <motion.p
           initial={{ opacity: 0, y: 14 }}
@@ -203,56 +207,70 @@ export default function Hero() {
             Explore Rooms
           </Link>
         </motion.div>
+
       </motion.div>
 
-      {/* Premium Bulk Booking Marquee - Right to Left */}
-      <div className="absolute bottom-0 left-0 z-20 w-full overflow-hidden border-t border-[#d9bd82]/40 bg-[#10271f]/95 py-3 backdrop-blur-md sm:py-4">
+      {/* PREMIUM TOP BULK BOOKING MARQUEE */}
+      <div className="absolute top-0 left-0 z-30 w-full overflow-hidden border-b border-[#d9bd82]/50 bg-[#10271f]/95 shadow-lg backdrop-blur-xl">
 
-        <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+        {/* Thin Gold Top Accent */}
+        <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#e4c78e] to-transparent" />
 
-          {[0, 1, 2, 3].map((item) => (
-            <a
-              key={item}
-              href={`tel:${PHONE_NUMBER}`}
-              aria-label={`Call ${PHONE_NUMBER} for bulk bookings`}
-              className="mx-6 flex shrink-0 items-center gap-4 text-white sm:mx-10 sm:gap-6"
-            >
-              <FiPhoneCall
-                className="shrink-0 text-[#e4c78e]"
-                size={18}
-              />
+        <div className="flex h-12 items-center overflow-hidden sm:h-14">
 
-              <span className="font-heading text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e4c78e] sm:text-xs sm:tracking-[0.3em]">
-                Bulk Bookings
-              </span>
+          {/* Scrolling Track */}
+          <div className="flex w-max animate-raamu-marquee hover:[animation-play-state:paused]">
 
-              <span className="text-[#e4c78e]">✦</span>
+            {bookingItems.map((item) => (
+              <a
+                key={item}
+                href={`tel:${PHONE_NUMBER}`}
+                aria-label={`Call ${PHONE_NUMBER} for bulk bookings`}
+                className="mx-5 flex shrink-0 items-center gap-3 text-white transition-opacity hover:opacity-75 sm:mx-9 sm:gap-5"
+              >
 
-              <span className="font-display text-sm tracking-widest text-white sm:text-base">
-                2BH
-                <span className="mx-2 text-[#e4c78e]">✦</span>
-                4BH
-                <span className="mx-2 text-[#e4c78e]">✦</span>
-                6BH
-              </span>
+                <FiPhoneCall
+                  size={17}
+                  className="shrink-0 text-[#e4c78e]"
+                />
 
-              <span className="text-[#e4c78e]">✦</span>
+                <span className="font-heading text-[10px] font-semibold uppercase tracking-[0.2em] text-[#e4c78e] sm:text-xs sm:tracking-[0.3em]">
+                  Bulk Bookings
+                </span>
 
-              <span className="font-heading text-[10px] uppercase tracking-wider text-white/80 sm:text-xs">
-                For Group Reservations
-              </span>
+                <span className="text-xs text-[#e4c78e]">✦</span>
 
-              <span className="text-[#e4c78e]">✦</span>
+                <span className="whitespace-nowrap font-display text-sm tracking-widest text-white sm:text-base">
+                  2BH
+                  <span className="mx-2 text-[#e4c78e]">✦</span>
+                  4BH
+                  <span className="mx-2 text-[#e4c78e]">✦</span>
+                  6BH
+                </span>
 
-              <span className="font-heading text-sm font-bold tracking-wider text-[#e4c78e] sm:text-base">
-                Call Us: {PHONE_NUMBER}
-              </span>
+                <span className="text-xs text-[#e4c78e]">✦</span>
 
-              <span className="mx-2 text-[#e4c78e]">✦</span>
-            </a>
-          ))}
+                <span className="whitespace-nowrap font-heading text-[10px] uppercase tracking-wider text-white/80 sm:text-xs">
+                  Group Reservations
+                </span>
 
+                <span className="text-[#e4c78e]">✦</span>
+
+                <span className="whitespace-nowrap font-heading text-xs font-bold tracking-wider text-[#e4c78e] sm:text-sm">
+                  Call Us: {PHONE_NUMBER}
+                </span>
+
+                <span className="text-xs text-[#e4c78e]">✦</span>
+
+              </a>
+            ))}
+
+          </div>
         </div>
+
+        {/* Bottom Gold Accent */}
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#d9bd82]/40 to-transparent" />
+
       </div>
 
       {/* Scroll Indicator */}
@@ -263,14 +281,14 @@ export default function Hero() {
           opacity: { delay: 2 },
           y: { duration: 1.8, repeat: Infinity },
         }}
-        className="absolute bottom-20 left-1/2 z-10 -translate-x-1/2 text-white/80"
+        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-white/80"
       >
         <FiChevronDown size={26} />
       </motion.div>
 
-      {/* Marquee CSS Animation */}
+      {/* Marquee Animation */}
       <style>{`
-        @keyframes marquee {
+        @keyframes raamu-marquee {
           from {
             transform: translateX(0);
           }
@@ -280,21 +298,22 @@ export default function Hero() {
           }
         }
 
-        .animate-marquee {
-          animation: marquee 22s linear infinite;
+        .animate-raamu-marquee {
+          animation: raamu-marquee 28s linear infinite;
           will-change: transform;
         }
 
-        .animate-marquee:hover {
+        .animate-raamu-marquee:hover {
           animation-play-state: paused;
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .animate-marquee {
+          .animate-raamu-marquee {
             animation: none;
           }
         }
       `}</style>
+
     </section>
   )
 }
