@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { FiChevronDown } from 'react-icons/fi'
-// import StartingPriceTag from '../shared/StartingPriceTag'
 
 const HERO_IMAGE =
   'https://images.unsplash.com/photo-1470770903676-69b98201ea1c?q=80&w=2000&auto=format&fit=crop'
@@ -41,6 +40,7 @@ export default function Hero() {
       ref={ref}
       className="relative h-screen w-full overflow-hidden"
     >
+      {/* Background */}
       <motion.div style={{ y }} className="absolute inset-0">
         <img
           src={HERO_IMAGE}
@@ -57,7 +57,7 @@ export default function Hero() {
         />
       </motion.div>
 
-      {/* Drifting Mist Layers */}
+      {/* Drifting Mist */}
       <motion.div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
         style={{
@@ -112,7 +112,7 @@ export default function Hero() {
         </motion.div>
       ))}
 
-      {/* Main Hero Content */}
+      {/* Hero Content */}
       <motion.div
         style={{ opacity }}
         className="relative z-10 flex h-full flex-col items-center justify-center px-5 text-center"
@@ -201,18 +201,6 @@ export default function Hero() {
             Explore Rooms
           </Link>
         </motion.div>
-
-        {/* Starting Price - Optional */}
-        {/*
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.9, duration: 0.7 }}
-          className="mt-7"
-        >
-          <StartingPriceTag variant="light" />
-        </motion.div>
-        */}
       </motion.div>
 
       {/* Scroll Indicator */}
