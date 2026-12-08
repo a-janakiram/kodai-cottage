@@ -10,6 +10,7 @@ import type { Room } from '../../data/rooms'
 import SectionHeading from '../shared/SectionHeading'
 import RoomModal from '../shared/RoomModal'
 import ImagePlaceholder from '../shared/ImagePlaceholder'
+import ImageCarousel from '../shared/ImageCarousel'
 import StartingPriceTag from '../shared/StartingPriceTag'
 
 export default function RoomShowcase() {
@@ -21,7 +22,7 @@ export default function RoomShowcase() {
         <SectionHeading
           eyebrow="Stay With Us"
           title="Rooms built around the view"
-          description="Six rooms, each with its own private valley-view balcony — pick the one that suits your stay."
+          description="Five rooms, each with its own private valley-view balcony — pick the one that suits your stay."
         />
         <div className="mt-8 text-center">
           <StartingPriceTag variant="dark" />
@@ -55,14 +56,8 @@ export default function RoomShowcase() {
                 style={{ boxShadow: 'var(--shadow-card)' }}
               >
                 <div className="relative h-72 overflow-hidden">
-                  {room.images[0] ? (
-                    <motion.img
-                      src={room.images[0]}
-                      alt={room.name}
-                      className="h-full w-full object-cover"
-                      whileHover={{ scale: 1.08 }}
-                      transition={{ duration: 0.7 }}
-                    />
+                  {room.images.length ? (
+                    <ImageCarousel images={room.images} alt={room.name} />
                   ) : (
                     <ImagePlaceholder label={`Room ${room.name} photo coming soon`} />
                   )}

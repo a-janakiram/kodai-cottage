@@ -7,6 +7,7 @@ import type { Room } from "../data/rooms";
 import RoomModal from "../components/shared/RoomModal";
 import SectionHeading from "../components/shared/SectionHeading";
 import ImagePlaceholder from "../components/shared/ImagePlaceholder";
+import ImageCarousel from "../components/shared/ImageCarousel";
 import { getWhatsAppLink } from "../utils/whatsapp";
 import StartingPriceTag from '../components/shared/StartingPriceTag'
 
@@ -18,7 +19,7 @@ export default function Rooms() {
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         <SectionHeading
           eyebrow="Our Rooms"
-          title="Six rooms, six private balconies"
+          title="Five rooms, five private balconies"
           description="Every room has its own dedicated valley-view balcony and includes breakfast — browse the details, then book directly or ask us on WhatsApp."
         />
         <motion.div
@@ -46,14 +47,8 @@ export default function Rooms() {
                 className="block w-full text-left"
               >
                 <div className="relative h-60 overflow-hidden">
-                  {room.images[0] ? (
-                    <motion.img
-                      src={room.images[0]}
-                      alt={room.name}
-                      whileHover={{ scale: 1.08 }}
-                      transition={{ duration: 0.7 }}
-                      className="h-full w-full object-cover"
-                    />
+                  {room.images.length ? (
+                    <ImageCarousel images={room.images} alt={room.name} />
                   ) : (
                     <ImagePlaceholder
                       label={`Room ${room.name} photo coming soon`}

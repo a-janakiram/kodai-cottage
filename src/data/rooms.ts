@@ -16,41 +16,22 @@ export interface Room {
 
 const roomData: Room[] = [
   {
-    id: "a1",
-    name: "A1",
-    tagline: "Waking up inside the clouds",
-    capacity: "2 Adults",
-    description:
-      "A comfortable room opening onto its own private valley-view balcony — ideal for slow mornings with a cup of tea and nothing but the hills in front of you.",
-    images: [], // filled from public/images below
-    amenities: [
-      "Private Valley-view Balcony",
-      "24/7 Hot Water",
-      "Free Wi-Fi",
-      "RO-purified Drinking Water",
-      "Electric Kettle on Request",
-    ],
-    features: ["Private Balcony", "Valley View", "Complimentary Breakfast"],
-    foodIncluded: "Breakfast included",
-    checkIn: "12:00 PM",
-    checkOut: "10:00 AM",
-  },
-  {
-    id: "a2",
-    name: "A2",
+    id: "a1a2",
+    name: "Private Family 2BH floor with Valley View Balcony and Terrace",
     tagline: "Room to gather, wood to burn",
     capacity: "4 Adults + 2 Children",
     description:
-      "A spacious room for families and small groups, with a private valley-view balcony to relax on together. Campfire arrangements are available on request.",
+      "A private two-bedroom floor for families and small groups, with a valley-view balcony and a terrace to relax on together. Campfire arrangements are available on request.",
     images: [], // filled from public/images below
     amenities: [
       "Private Valley-view Balcony",
+      "Private Terrace",
       "24/7 Hot Water",
       "Free Wi-Fi",
       "RO-purified Drinking Water",
       "Electric Kettle on Request",
     ],
-    features: ["Private Balcony", "Valley View", "Complimentary Breakfast"],
+    features: ["Private 2BH Floor", "Valley-view Balcony", "Terrace", "Complimentary Breakfast"],
     foodIncluded: "Breakfast included",
     checkIn: "12:00 PM",
     checkOut: "10:00 AM",

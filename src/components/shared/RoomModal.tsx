@@ -6,6 +6,7 @@ import type { Room } from '../../data/rooms'
 import { getWhatsAppLink } from '../../utils/whatsapp'
 import BookingForm from './BookingForm'
 import ImagePlaceholder from './ImagePlaceholder'
+import ImageCarousel from './ImageCarousel'
 
 interface RoomModalProps {
   room: Room | null
@@ -13,7 +14,6 @@ interface RoomModalProps {
 }
 
 export default function RoomModal({ room, onClose }: RoomModalProps) {
-  const [activeImage, setActiveImage] = useState(0)
   const [showBooking, setShowBooking] = useState(false)
 
   if (!room) return null
@@ -30,7 +30,6 @@ export default function RoomModal({ room, onClose }: RoomModalProps) {
           onClick={() => {
             onClose()
             setShowBooking(false)
-            setActiveImage(0)
           }}
         >
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
@@ -48,7 +47,6 @@ export default function RoomModal({ room, onClose }: RoomModalProps) {
               onClick={() => {
                 onClose()
                 setShowBooking(false)
-                setActiveImage(0)
               }}
               aria-label="Close"
               className="absolute top-4 right-4 z-20 grid h-10 w-10 place-items-center rounded-full bg-white/90 shadow-md hover:scale-110 transition-transform"
@@ -58,36 +56,11 @@ export default function RoomModal({ room, onClose }: RoomModalProps) {
 
             {/* Gallery */}
             <div className="relative h-64 md:h-96 overflow-hidden rounded-t-2xl">
-              <AnimatePresence mode="wait">
-                {room.images[activeImage] ? (
-                  <motion.img
-                    key={activeImage}
-                    src={room.images[activeImage]}
-                    alt={`${room.name} view ${activeImage + 1}`}
-                    initial={{ opacity: 0, scale: 1.05 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <ImagePlaceholder key="placeholder" label={`Room ${room.name} photos coming soon`} iconSize={56} />
-                )}
-              </AnimatePresence>
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
-                {room.images.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setActiveImage(i)}
-                    aria-label={`View image ${i + 1}`}
-                    className="h-2 rounded-full transition-all"
-                    style={{
-                      width: i === activeImage ? 24 : 8,
-                      background: i === activeImage ? 'var(--color-gold)' : 'rgba(255,255,255,0.7)',
-                    }}
-                  />
-                ))}
-              </div>
+              {room.images.length ? (
+                <ImageCarousel images={room.images} alt={room.name} interactive delay={3500} />
+              ) : (
+                <ImagePlaceholder label={`Room ${room.name} photos coming soon`} iconSize={56} />
+              )}
             </div>
 
             <div className="p-6 md:p-8">

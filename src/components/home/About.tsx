@@ -47,7 +47,7 @@ export default function About() {
             />
 
             <div className="mt-10 grid grid-cols-3 gap-6 border-t pt-8" style={{ borderColor: 'rgba(107,74,50,0.15)' }}>
-              <AnimatedCounter value={6} label="Private Rooms" />
+              <AnimatedCounter value={5} label="Private Rooms" />
               <AnimatedCounter value={6} label="Valley-view Balconies" />
               <AnimatedCounter value={24} suffix="/7" label="Hot Water" />
             </div>

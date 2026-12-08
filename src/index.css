@@ -34,6 +34,23 @@ body {
 h1, h2, h3, h4, .font-display { font-family: var(--font-display); }
 .font-heading { font-family: var(--font-heading); }
 ::selection { background: var(--color-gold); color: var(--color-forest-deep); }
+
+.room-carousel {
+  --swiper-navigation-size: 18px;
+  --swiper-navigation-color: var(--color-forest);
+  --swiper-pagination-color: var(--color-gold);
+  --swiper-pagination-bullet-inactive-color: #fff;
+  --swiper-pagination-bullet-inactive-opacity: 0.7;
+}
+.room-carousel .swiper-button-prev,
+.room-carousel .swiper-button-next {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  padding: 11px;
+}
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--color-cream); }
 ::-webkit-scrollbar-thumb { background: var(--color-bark-light); border-radius: 8px; }
