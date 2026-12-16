@@ -117,14 +117,52 @@ export interface Attraction {
   icon: string
 }
 
+
 export const attractions: Attraction[] = [
-  { id: 'a1', name: "Coaker's Walk", distance: '2.1 km', description: 'A cliffside promenade with sweeping views of the plains, best walked at sunrise.', icon: 'walk' },
-  { id: 'a2', name: 'Kodaikanal Lake', distance: '3.4 km', description: 'A star-shaped man-made lake perfect for a slow boat ride or lakeside walk.', icon: 'lake' },
-  { id: 'a3', name: 'Pine Forest', distance: '4.8 km', description: 'Tall silver pines with light filtering through — a favourite for early photography walks.', icon: 'tree' },
-  { id: 'a4', name: 'Silver Cascade Falls', distance: '6.2 km', description: 'A roadside waterfall dropping nearly 180 feet, striking after the monsoon.', icon: 'waterfall' },
-  { id: 'a5', name: 'Pillar Rocks', distance: '8.5 km', description: 'Three giant rock pillars rising out of the mist, one of Kodaikanal\u2019s most photographed spots.', icon: 'mountain' },
-  { id: 'a6', name: 'Sunrise Point (Vattakanal)', distance: '5.9 km', description: 'A quiet ridge trail where the valley fills with cloud just after dawn.', icon: 'sunrise' },
+  {
+    id: 'a1',
+    name: "Coaker's Walk",
+    distance: '6 km',
+    description: 'A cliffside promenade with sweeping views of the plains, best walked at sunrise.',
+    icon: 'walk'
+  },
+  {
+    id: 'a2',
+    name: 'Kodaikanal Lake',
+    distance: '5.5 km',
+    description: 'A star-shaped man-made lake perfect for a slow boat ride or lakeside walk.',
+    icon: 'lake'
+  },
+  {
+    id: 'a3',
+    name: 'Pine Forest',
+    distance: '15 km',
+    description: 'Tall silver pines with light filtering through — a favourite for early photography walks.',
+    icon: 'tree'
+  },
+  {
+    id: 'a4',
+    name: 'Silver Cascade Falls',
+    distance: '3 km',
+    description: 'A roadside waterfall dropping nearly 180 feet, striking after the monsoon.',
+    icon: 'waterfall'
+  },
+  {
+    id: 'a5',
+    name: 'Bryant Park',
+    distance: '6 km',
+    description: 'A beautiful botanical garden featuring colourful flowers, landscaped lawns and diverse plant species.',
+    icon: 'flower'
+  },
+  {
+    id: 'a6',
+    name: 'Guna Cave',
+    distance: '16 km',
+    description: 'A mysterious cave surrounded by towering trees and scenic forest landscapes.',
+    icon: 'cave'
+  },
 ]
+
 
 export interface FoodItem {
   id: string
@@ -146,11 +184,13 @@ export interface TravelService {
   icon: string
 }
 
+
 export const travelServices: TravelService[] = [
   { id: 's1', title: 'Local Guide', description: 'A guide who knows the trails, timings, and which viewpoints to skip on a cloudy day.', icon: 'guide' },
   { id: 's2', title: 'Taxi on Call', description: 'Point-to-point taxi service arranged directly through the property.', icon: 'taxi' },
   { id: 's3', title: 'Tour Planning', description: 'Full-day itineraries built around your pace, not a fixed group schedule.', icon: 'map' },
-  { id: 's4', title: 'Bike Rental', description: 'Geared bikes for guests who want to explore the hill roads independently.', icon: 'bike' },
   { id: 's5', title: 'Airport / Rail Pickup', description: 'Pickup from Madurai airport or Kodai Road station, arranged in advance.', icon: 'pickup' },
   { id: 's6', title: 'Trekking Routes', description: 'Guided treks toward Vattakanal and the Pambar Shola forest trails.', icon: 'trek' },
+  { id: 's7', title: 'Picnic Food Parcel for Groups', description: 'Freshly prepared food parcels arranged for groups to enjoy during picnics and outdoor trips.', icon: 'food' },
 ]
+
