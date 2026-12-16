@@ -1,3 +1,4 @@
+
 import { getRoomImages } from './roomImages';
 
 export interface Room {
@@ -26,7 +27,6 @@ const roomData: Room[] = [
     amenities: [
       "Private Valley-view Balcony",
       "Private Terrace",
-      "24/7 Hot Water",
       "Free Wi-Fi",
       "RO-purified Drinking Water",
       "Electric Kettle on Request",
@@ -46,7 +46,6 @@ const roomData: Room[] = [
     images: [], // filled from public/images below
     amenities: [
       "Private Valley-view Balcony",
-      "24/7 Hot Water",
       "Free Wi-Fi",
       "RO-purified Drinking Water",
       "Electric Kettle on Request",
@@ -66,7 +65,6 @@ const roomData: Room[] = [
     images: [], // filled from public/images below
     amenities: [
       "Private Valley-view Balcony",
-      "24/7 Hot Water",
       "Free Wi-Fi",
       "RO-purified Drinking Water",
       "Electric Kettle on Request",
@@ -86,7 +84,6 @@ const roomData: Room[] = [
     images: [], // filled from public/images below
     amenities: [
       "Private Valley-view Balcony",
-      "24/7 Hot Water",
       "Free Wi-Fi",
       "RO-purified Drinking Water",
       "Electric Kettle on Request",
@@ -106,7 +103,6 @@ const roomData: Room[] = [
     images: [], // filled from public/images below
     amenities: [
       "Private Valley-view Balcony",
-      "24/7 Hot Water",
       "Free Wi-Fi",
       "RO-purified Drinking Water",
       "Electric Kettle on Request",
@@ -118,4 +114,7 @@ const roomData: Room[] = [
   },
 ];
 
-export const rooms: Room[] = roomData.map((room) => ({ ...room, images: getRoomImages(room.id) }));
+export const rooms: Room[] = roomData.map((room) => ({
+  ...room,
+  images: getRoomImages(room.id)
+}));
