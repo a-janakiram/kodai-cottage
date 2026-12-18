@@ -2,8 +2,11 @@ import { motion } from 'framer-motion'
 import SectionHeading from '../shared/SectionHeading'
 import AnimatedCounter from '../shared/AnimatedCounter'
 import ContourDivider from '../shared/ContourDivider'
+import { getIcon } from '../../utils/icons'
 
 export default function About() {
+  const HotWaterIcon = getIcon('water')
+
   return (
     <section className="relative py-24 md:py-32" style={{ background: 'var(--color-cream)' }}>
       <div className="mx-auto max-w-7xl px-5 md:px-10">
@@ -49,7 +52,14 @@ export default function About() {
             <div className="mt-10 grid grid-cols-3 gap-6 border-t pt-8" style={{ borderColor: 'rgba(107,74,50,0.15)' }}>
               <AnimatedCounter value={5} label="Private Rooms" />
               <AnimatedCounter value={6} label="Valley-view Balconies" />
-              <AnimatedCounter value={24} suffix="/7" label="Hot Water" />
+              <div className="text-center">
+                <div className="flex h-12 items-center justify-center md:h-[48px]">
+                  <HotWaterIcon size={40} style={{ color: 'var(--color-forest)' }} />
+                </div>
+                <p className="mt-2 font-heading text-xs tracking-widest uppercase" style={{ color: 'var(--color-ink-soft)' }}>
+                  Hot Water
+                </p>
+              </div>
             </div>
           </div>
         </div>

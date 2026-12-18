@@ -18,7 +18,7 @@ const FAQS: { q: string; a?: string; sections?: { title?: string; items: string[
       {
         items: [
           "Booked room with private valley‑view balcony",
-          "24/7 hot water facility in bathroom",
+          "Hot water facility in bathroom",
           "Free Wi‑Fi access",
           "Complimentary breakfast",
           "RO‑purified drinking water",
